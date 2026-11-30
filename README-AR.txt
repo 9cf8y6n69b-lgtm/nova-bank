@@ -1,8 +1,8 @@
 NORV STORE - النسخة الكاملة
 1) ارفع كل محتويات المجلد لمستودع GitHub (استبدل القديم كله).
 2) Render: Build = npm install | Start = npm start
-3) المتغيرات: TOKEN و OWNER_ID  (اختياري: BACKUP_TARGET_ID = أيدي روم/شخص تروح له النسخ، وإذا تركته فاضي تروح لـ OWNER_ID)
-4) اكتب: اوامر   أو   /لوحة   (لوحة التحكم)
+3) المتغيرات: TOKEN و OWNER_ID  (اختياري: STREAM_URL = رابط قناة تويتش للبث مثل https://www.twitch.tv/قناتك ، و اختياري: BACKUP_TARGET_ID = أيدي روم/شخص تروح له النسخ، وإذا تركته فاضي تروح لـ OWNER_ID)
+4) اكتب: بنك   أو   /لوحة   (لوحة التحكم)
 5) ادعُ البوت بصلاحية applications.commands عشان تظهر أوامر السلاش.
 6) فعّل من Discord Developer Portal ← Bot: MESSAGE CONTENT INTENT و SERVER MEMBERS INTENT.
 

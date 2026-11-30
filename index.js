@@ -67,13 +67,19 @@ try {
 const isOwner = (id) => !!OWNER_ID && id === OWNER_ID;
 const isAdminMember = (member) => !!member && (hasAdminPermission(member) || isOwner(member.id));
 
-// حالة البوت من الإعدادات (نوع «بث» يحتاج رابط توتش: متغير STREAM_URL)
-const STREAM_URL = process.env.STREAM_URL || 'https://www.twitch.tv/discord';
+// حالة البوت من الإعدادات
+// رابط البث (تويتش) — يتغير من لوحة التحكم أو من متغير STREAM_URL
+const DEFAULT_STREAM = 'https://www.twitch.tv/norvstore';
 function applyStatus() {
   const st = settingsUtil?.getSettings().status;
   try {
-    if (st?.text) client.user.setPresence({ status: st.state || 'online', activities: [st.type === 1 ? { name: st.text, type: 1, url: STREAM_URL } : { name: st.text, type: st.type ?? 0 }] });
-    else client.user.setPresence({ status: 'online', activities: [{ name: 'Norv Store', type: 0 }] });
+    const url = (st?.url || process.env.STREAM_URL || DEFAULT_STREAM).trim();
+    if (st?.text && (st.type ?? 0) !== 1) {
+      client.user.setPresence({ status: st.state || 'online', activities: [{ name: st.text, type: st.type ?? 0 }] });
+    } else {
+      // حالة بث تويتش (الافتراضية)
+      client.user.setPresence({ status: st?.state || 'online', activities: [{ name: st?.text || 'Norv Store', type: 1, url }] });
+    }
   } catch (e) { console.error('status:', e.message); }
 }
 
