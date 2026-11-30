@@ -35,15 +35,15 @@ const redirect = (res, to, headers = {}) => { res.writeHead(303, { Location: to,
 
 // ---------------- صفحات ----------------
 const CSS = `
-:root{--bg:#3A322B;--card:#4A4037;--line:#6A5D50;--text:#fff;--mut:#E8DECF;--pri:#7A6A58;--ok:#6BF0B0;--bad:#FF7B93}
+:root{--bg:#3A3129;--card:#4A4036;--line:#7A6C5D;--text:#fff;--mut:#E2D6C3;--pri:#7A6A58;--ok:#6BF0B0;--bad:#FF7B93}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
-header{position:sticky;top:0;background:#2E2822;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:5;overflow-x:auto;white-space:nowrap}
+header{position:sticky;top:0;background:#2E2620;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:5;overflow-x:auto;white-space:nowrap}
 header b{margin-inline-end:8px}header a{color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px}header a:hover{background:var(--line);color:#fff}
 main{max-width:980px;margin:0 auto;padding:14px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 h2{margin:0 0 12px;font-size:18px}h3{margin:14px 0 8px;font-size:15px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#2E2822;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:20px}.stat span{color:var(--mut);font-size:13px}
-label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}input,select,button,textarea{font:inherit;color:#fff;background:#2E2822;border:1px solid var(--line);border-radius:10px;padding:9px 11px;max-width:100%}
-input[type=color]{padding:2px;height:42px;width:70px}input[type=checkbox]{width:auto}button{background:var(--pri);border:0;cursor:pointer;font-weight:600}button.red{background:#B8475F}button.gray{background:#6E6254}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#2E2620;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:20px}.stat span{color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}input,select,button,textarea{font:inherit;color:#fff;background:#2E2620;border:1px solid var(--line);border-radius:10px;padding:9px 11px;max-width:100%}
+input[type=color]{padding:2px;height:42px;width:70px}input[type=checkbox]{width:auto}button{background:var(--pri);border:0;cursor:pointer;font-weight:600}button.red{background:#B8475F}button.gray{background:#74675A}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>div{flex:1;min-width:130px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}td input{width:100%;min-width:70px}
 .msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;background:#2F6B63;border:1px solid #6BF0B0}.msg.err{background:#7A3550;border-color:#FF7B93}
 .prev{width:100%;max-width:560px;border-radius:14px;border:1px solid var(--line);display:block;margin-top:10px}.small{color:var(--mut);font-size:12px}.chk{display:flex;gap:6px;align-items:center;margin:4px 0;color:#fff}
@@ -70,7 +70,7 @@ async function dashboardPage(guild, flash) {
   const exp = cfg.economy?.experience || {}, cds = cfg.cooldowns || {};
   const keys = [...new Set([...Object.keys(NAMES), ...Object.keys(cds), ...Object.keys(exp)])];
   const mats = cfg.material_definitions || {};
-  const colors = { bgTop: '#6A5D50', bgBottom: '#3F362E', ...(s.colorOverrides || {}) };
+  const colors = { bgTop: '#6A5E52', bgBottom: '#3E352C', ...(s.colorOverrides || {}) };
   const st = s.status || {};
   const guilds = [...client.guilds.cache.values()];
   const G = `<input type="hidden" name="g" value="${esc(gid)}">`;
@@ -125,10 +125,10 @@ ${Object.keys(mats).map((m) => { const p = helpers.getMaterialPrices?.(m) || mat
 <section id="bot"><h2>🤖 البوت</h2>
 <form method="post" action="/act/prefix">${G}<div class="row"><div><label>البريفكس (فاضي = بدون)</label><input name="p" value="${esc(s.prefix || '')}" maxlength="5"></div><div><button>حفظ</button></div></div></form>
 <form method="post" action="/act/rooms">${G}<h3>رومات أوامر البنك (بدون اختيار = كل الرومات)</h3>
-<div style="max-height:220px;overflow:auto;background:#2E2822;border-radius:10px;padding:8px">${channels.map((c) => `<label class="chk"><input type="checkbox" name="room" value="${c.id}" ${rooms.includes(c.id) ? 'checked' : ''}> #${esc(c.name)}</label>`).join('')}</div><br><button>حفظ الرومات</button></form>
+<div style="max-height:220px;overflow:auto;background:#2E2620;border-radius:10px;padding:8px">${channels.map((c) => `<label class="chk"><input type="checkbox" name="room" value="${c.id}" ${rooms.includes(c.id) ? 'checked' : ''}> #${esc(c.name)}</label>`).join('')}</div><br><button>حفظ الرومات</button></form>
 <form method="post" action="/act/status">${G}<h3>حالة البوت</h3><div class="row"><div><label>النص</label><input name="text" value="${esc(st.text || '')}"></div>
-<div><label>النوع</label><select name="type">${opt('لعب', 'يلعب', (st.type ?? 0) === 0)}${opt('بث', 'يبث (توتش)', st.type === 1)}${opt('مشاهدة', 'يشاهد', st.type === 3)}${opt('استماع', 'يستمع', st.type === 2)}${opt('منافسة', 'ينافس', st.type === 5)}</select></div>
-<div><label>الظهور</label><select name="state">${opt('متصل', 'متصل', !st.state || st.state === 'online')}${opt('غائب', 'غائب', st.state === 'idle')}${opt('مشغول', 'مشغول', st.state === 'dnd')}${opt('مخفي', 'مخفي', st.state === 'invisible')}</select></div></div><br><button>حفظ الحالة</button></form></section>
+<div><label>النوع</label><select name="type">${opt('بث', 'يبث (تويتش)', st.type === 1 || st.type === undefined)}${opt('لعب', 'يلعب', st.type === 0)}${opt('مشاهدة', 'يشاهد', st.type === 3)}${opt('استماع', 'يستمع', st.type === 2)}${opt('منافسة', 'ينافس', st.type === 5)}</select></div>
+<div><label>الظهور</label><select name="state">${opt('متصل', 'متصل', !st.state || st.state === 'online')}${opt('غائب', 'غائب', st.state === 'idle')}${opt('مشغول', 'مشغول', st.state === 'dnd')}${opt('مخفي', 'مخفي', st.state === 'invisible')}</select></div></div><label>رابط البث (تويتش)</label><input name="url" placeholder="https://www.twitch.tv/اسم_قناتك" value="${esc(st.url || '')}"><br><br><button>حفظ الحالة</button></form></section>
 
 <section id="backup"><h2>💾 النسخ الاحتياطي</h2><p class="small">تُرسل النسخة تلقائياً إلى <b>${esc(backup.targetId())}</b> عند أي تغيير من هنا.</p>
 <form method="post" action="/act/backup">${G}<button>📤 أرسل نسخة الآن</button></form>
@@ -219,7 +219,7 @@ const ACTIONS = {
   },
   async prefix(f) { return dashboard.ops.prefix((f.get('p') || '').trim()); },
   async rooms(f) { const ids = f.getAll('room').filter((x) => /^\d{15,20}$/.test(x)); return dashboard.ops.rooms(ids.length ? 'set' : 'clear', ids, []); },
-  async status(f) { return dashboard.ops.status((f.get('text') || '').trim() || 'Norv Store', f.get('type') || 'لعب', f.get('state') || 'متصل'); },
+  async status(f) { return dashboard.ops.status((f.get('text') || '').trim() || 'Norv Store', f.get('type') || 'بث', f.get('state') || 'متصل', (f.get('url') || '').trim()); },
   async backup() { return dashboard.ops.backupNow(); },
   async backupdelay(f) { const n = Math.max(0, num(f.get('sec')) ?? 300); updateSettings({ backupDelaySec: n }); after('تعديل فاصل النسخ'); return n ? `✅ نسخة تلقائية بعد ${n} ثانية من أول تغيير` : '✅ تم إيقاف النسخ التلقائية لتغييرات الألعاب'; },
 };
