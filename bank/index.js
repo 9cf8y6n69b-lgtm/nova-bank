@@ -29,8 +29,10 @@ try {
         console.error(`Bank commands directory not found: ${commandsPath}`);
         fs.mkdirSync(commandsPath, { recursive: true });
     }
-    const commandFiles = fs.readdirSync(commandsPath).filter(f => f.endsWith('.js'))
-        .sort((a, b) => (a.startsWith('nova_') - b.startsWith('nova_')) || a.localeCompare(b)); // ملفات nova_ تتحمل آخر وتستبدل القديم
+    // ملفات قديمة معطّلة: لو بقيت في الريبو من النسخة السابقة نتجاهلها عشان ما تخرّب الأوامر الجديدة
+    const DEAD = new Set(['dice.js', 'gamble.js', 'fruits.js', 'profile.js', 'top.js', 'transfer.js', 'commands.js', 'protection.js']);
+    const commandFiles = fs.readdirSync(commandsPath).filter(f => f.endsWith('.js') && !DEAD.has(f) && !f.startsWith('nova_'))
+        .sort((a, b) => (a.startsWith('norv_') - b.startsWith('norv_')) || a.localeCompare(b)); // ملفات norv_ تتحمل آخر وتستبدل القديم
     for (const file of commandFiles) {
         try {
             const command = require(path.join(commandsPath, file));
@@ -86,7 +88,7 @@ async function handleBankCommand(message, commandName, args) {
         await command.execute(message, args);
         try {
             const promo = await xpUtil.afterCommand(commandName, message.author.id, message.guild.id, before);
-            if (promo) await message.channel.send(promo).catch(() => {});
+            if (promo) await message.author.send(promo).catch(() => {});
         } catch (e) { console.error('xp:', e.message); }
         if (command.name === 'ادارة' || command.name === 'اعداد') { try { require('./utils/backup').requestBackup(message.client, 'أمر إدارة'); } catch {} }
         return true;
@@ -128,9 +130,6 @@ async function handleBankInteraction(interaction) {
         } else if (customId.startsWith('harraj_')) { 
             const c = bankCommands.get('حراج'); 
             if (c?.handleInteraction) { await c.handleInteraction(interaction); handled = true; } 
-        } else if (customId.startsWith('hejolah_')) { 
-            const c = bankCommands.get('هجولة'); 
-            if (c?.handleInteraction) { await c.handleInteraction(interaction); handled = true; } 
         } else if (customId.startsWith('invest_')) { 
             const c = bankCommands.get('استثمار'); 
             if (c?.handleInteraction) { await c.handleInteraction(interaction); handled = true; } 
@@ -138,8 +137,8 @@ async function handleBankInteraction(interaction) {
             const key = customId.split('_')[1];
             const c = [...bankCommands.values()].find(x => x.interactionKey === key);
             if (c?.handleInteraction) { await c.handleInteraction(interaction); handled = true; }
-        } else if (customId.startsWith('bankhelp_')) {
-            handled = true;
+        } else if (customId.startsWith('bankhelp_') || customId.startsWith('marry_')) {
+            handled = true; // أزرار يتعامل معها الـ collector داخل الأمر نفسه
         }
 
         if (!handled && interaction.isMessageComponent()) { 
