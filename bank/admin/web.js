@@ -127,7 +127,7 @@ ${Object.keys(mats).map((m) => { const p = helpers.getMaterialPrices?.(m) || mat
 <form method="post" action="/act/rooms">${G}<h3>رومات أوامر البنك (بدون اختيار = كل الرومات)</h3>
 <div style="max-height:220px;overflow:auto;background:#2E2822;border-radius:10px;padding:8px">${channels.map((c) => `<label class="chk"><input type="checkbox" name="room" value="${c.id}" ${rooms.includes(c.id) ? 'checked' : ''}> #${esc(c.name)}</label>`).join('')}</div><br><button>حفظ الرومات</button></form>
 <form method="post" action="/act/status">${G}<h3>حالة البوت</h3><div class="row"><div><label>النص</label><input name="text" value="${esc(st.text || '')}"></div>
-<div><label>النوع</label><select name="type">${opt('لعب', 'يلعب', (st.type ?? 0) === 0)}${opt('مشاهدة', 'يشاهد', st.type === 3)}${opt('استماع', 'يستمع', st.type === 2)}${opt('منافسة', 'ينافس', st.type === 5)}</select></div>
+<div><label>النوع</label><select name="type">${opt('لعب', 'يلعب', (st.type ?? 0) === 0)}${opt('بث', 'يبث (توتش)', st.type === 1)}${opt('مشاهدة', 'يشاهد', st.type === 3)}${opt('استماع', 'يستمع', st.type === 2)}${opt('منافسة', 'ينافس', st.type === 5)}</select></div>
 <div><label>الظهور</label><select name="state">${opt('متصل', 'متصل', !st.state || st.state === 'online')}${opt('غائب', 'غائب', st.state === 'idle')}${opt('مشغول', 'مشغول', st.state === 'dnd')}${opt('مخفي', 'مخفي', st.state === 'invisible')}</select></div></div><br><button>حفظ الحالة</button></form></section>
 
 <section id="backup"><h2>💾 النسخ الاحتياطي</h2><p class="small">تُرسل النسخة تلقائياً إلى <b>${esc(backup.targetId())}</b> عند أي تغيير من هنا.</p>
