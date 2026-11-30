@@ -12,7 +12,7 @@ const backup = require('../utils/backup');
 const EPH = 64; // رسائل مخفية
 const KEYS = { راتب: 'salary', بخشيش: 'tip', حظ: 'luck', قمار: 'gamble', نرد: 'dice', فواكه: 'fruits', تظهر: 'fruits', تداول: 'trade', نهب: 'rob', سرقة: 'rob', روليت: 'roulette', قرض: 'loan', استثمار: 'invest' };
 const NAMES = { salary: 'راتب', tip: 'بخشيش', luck: 'حظ', gamble: 'قمار', dice: 'نرد', fruits: 'فواكه', trade: 'تداول', rob: 'نهب', roulette: 'روليت', loan: 'قرض', invest: 'استثمار' };
-const ACTIVITY = { لعب: 0, مشاهدة: 3, استماع: 2, منافسة: 5 };
+const ACTIVITY = { لعب: 0, بث: 1, مشاهدة: 3, استماع: 2, منافسة: 5 };
 const STATE = { متصل: 'online', غائب: 'idle', مشغول: 'dnd', مخفي: 'invisible' };
 const HEX = /^#?([0-9a-f]{6})$/i;
 
@@ -244,7 +244,7 @@ async function handleComponent(i) {
       if (id === 'dash_unfreeze') return i.showModal(modal('dash_m_unfreeze', 'فك تجميد', input('user', 'العضو (منشن أو ID)')));
       if (id === 'dash_resetu') return i.showModal(modal('dash_m_resetu', 'تصفير حساب', input('user', 'العضو (منشن أو ID)')));
       if (id === 'dash_prefix') return i.showModal(modal('dash_m_prefix', 'البريفكس', input('p', 'الرمز (اتركه فاضي = بدون بريفكس)', { required: false, max: 5, ph: '! أو .' })));
-      if (id === 'dash_status') return i.showModal(modal('dash_m_status', 'حالة البوت', input('text', 'النص'), input('type', 'النوع: لعب / مشاهدة / استماع / منافسة', { required: false }), input('state', 'الظهور: متصل / غائب / مشغول / مخفي', { required: false })));
+      if (id === 'dash_status') return i.showModal(modal('dash_m_status', 'حالة البوت', input('text', 'النص'), input('type', 'النوع: لعب / بث / مشاهدة / استماع / منافسة', { required: false }), input('state', 'الظهور: متصل / غائب / مشغول / مخفي', { required: false })));
       if (id === 'dash_bg') return i.showModal(modal('dash_m_bg', 'ألوان الخلفية', input('top', 'اللون الأعلى (مثل #6A5D50)', { required: false }), input('bottom', 'اللون الأسفل (مثل #3F362E)', { required: false }), input('mode', 'الوضع: افتراضي / صورة', { required: false, ph: 'افتراضي = رجوع للأصل، صورة = تفعيل الصورة المرفوعة' })));
       if (id === 'dash_timing') return i.showModal(modal('dash_m_timing', 'وقت وخبرة أمر', input('cmd', 'الأمر (راتب / قمار / ...)'), input('time', 'الوقت (30د / 12س / 45ث)', { required: false }), input('xmin', 'خبرة أقل', { required: false }), input('xmax', 'خبرة أعلى', { required: false })));
       if (id === 'dash_resetmoney' || id === 'dash_resetall') {
