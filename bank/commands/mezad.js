@@ -132,7 +132,7 @@ async function endAuction(client, guildId, channelId) {
   }
 
   if (channel) {
-    await channel.send({ embeds: [new EmbedBuilder().setColor('#A8957D').setTitle('🏁 انتهى المزاد!').setDescription(results.join('\n')).setTimestamp()] });
+    await channel.send({ embeds: [new EmbedBuilder().setColor('#8A7B6B').setTitle('🏁 انتهى المزاد!').setDescription(results.join('\n')).setTimestamp()] });
   }
 
   const openTime = getCarsConfig().auction?.auctionOpenTime || 240000;

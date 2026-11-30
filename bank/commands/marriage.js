@@ -19,7 +19,7 @@ module.exports = {
       const partnerUser = await message.client.users.fetch(user.marriage.partnerId);
       const duration = Date.now() - user.marriage.marriedAt.getTime();
       const embed = new EmbedBuilder()
-        .setColor('#A8957D')
+        .setColor('#8A7B6B')
         .setTitle('💍 معلومات الزواج')
         .addFields(
           { name: 'الزوج/الزوجة', value: partnerUser.tag, inline: true },

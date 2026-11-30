@@ -43,7 +43,7 @@ module.exports = {
         return message.reply({ content: text, files: [new AttachmentBuilder(buf, { name: 'tip.png' })] });
       } catch (e) {
         console.error('tip card failed:', e.message);
-        const embed = new EmbedBuilder().setColor('#A8957D').setTitle('💵 بخشيش')
+        const embed = new EmbedBuilder().setColor('#8A7B6B').setTitle('💵 بخشيش')
           .setDescription(`حصلت على بخشيش بقيمة ${formatMoney(tip)}!\n${text}`)
           .addFields({ name: 'رصيدك الجديد', value: formatMoney(user.balance) });
         return message.reply({ embeds: [embed] });

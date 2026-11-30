@@ -72,7 +72,7 @@ module.exports = {
         return message.reply({ content: text, files: [new AttachmentBuilder(buf, { name: 'luck.png' })] });
       } catch (e) {
         console.error('luck card failed:', e.message);
-        const embed = new EmbedBuilder().setColor('#A8957D').setTitle('🍀 حظ').setDescription(`${subtitle}\n**${amountText}**\n${text}`);
+        const embed = new EmbedBuilder().setColor('#8A7B6B').setTitle('🍀 حظ').setDescription(`${subtitle}\n**${amountText}**\n${text}`);
         return message.reply({ embeds: [embed] });
       }
     } catch (error) {

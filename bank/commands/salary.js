@@ -38,7 +38,7 @@ module.exports = {
         return message.reply({ content: text, files: [new AttachmentBuilder(buf, { name: 'salary.png' })] });
       } catch (e) {
         console.error('salary card failed:', e.message);
-        const embed = new EmbedBuilder().setColor('#A8957D').setTitle('💰 راتب')
+        const embed = new EmbedBuilder().setColor('#8A7B6B').setTitle('💰 راتب')
           .setDescription(`تم إيداع الراتب ، الوظيفة (${user.job})\n${formatMoney(salary)}\n${text}`)
           .addFields({ name: 'رصيدك الجديد', value: formatMoney(user.balance) });
         return message.reply({ embeds: [embed] });

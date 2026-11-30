@@ -54,7 +54,7 @@ module.exports = {
         description += `\n🎉 لقد وصلت إلى المستوى ${user.level} وحصلت على وظيفة **${user.job}** جديدة!`;
       }
       const embed = new EmbedBuilder()
-        .setColor('#A8957D')
+        .setColor('#8A7B6B')
         .setTitle('✅ تم الشراء')
         .setDescription(description)
         .addFields(

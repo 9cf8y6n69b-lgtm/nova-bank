@@ -22,7 +22,7 @@ module.exports = {
       const cooldown = checkCooldown(user, 'loan');
       if (!cooldown.ready) {
         const embed = new EmbedBuilder()
-          .setColor('#A8957D')
+          .setColor('#8A7B6B')
           .setDescription(`⏰ يجب الانتظار ${cooldown.remainingFormatted} لأخذ قرض آخر.`);
         return message.reply({ embeds: [embed] });
       }
@@ -43,7 +43,7 @@ module.exports = {
       user.loan.takenAt = new Date();
       await setCooldown(user, 'loan');
       const embed = new EmbedBuilder()
-        .setColor('#A8957D')
+        .setColor('#8A7B6B')
         .setTitle('💰 قرض')
         .setDescription(`تم إضافة ${formatMoney(amount)} إلى رصيدك!`)
         .addFields(

@@ -39,14 +39,14 @@ module.exports = {
         description += `\n🎉 لقد وصلت إلى المستوى ${user.level} وحصلت على وظيفة **${user.job}** جديدة!`;
       }
       const embed = new EmbedBuilder()
-        .setColor('#A8957D')
+        .setColor('#8A7B6B')
         .setTitle('💔 طلاق')
         .setDescription(description)
         .setTimestamp();
       await message.reply({ embeds: [embed] });
       try {
         const dmEmbed = new EmbedBuilder()
-          .setColor('#A8957D')
+          .setColor('#8A7B6B')
           .setTitle('💔 طلاق')
           .setDescription(`${message.author.tag} طلقك.`)
           .setTimestamp();

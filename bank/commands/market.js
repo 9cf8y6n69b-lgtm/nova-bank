@@ -84,7 +84,7 @@ module.exports = {
       const row2 = new ActionRowBuilder().addComponents(sellMenu);
       
       const embed = new EmbedBuilder()
-        .setColor('#A8957D')
+        .setColor('#8A7B6B')
         .setTitle('🏪 السوق')
         .setDescription('اختر المادة التي تريد شراءها أو بيعها من القائمة أدناه.')
         .setImage('attachment://market.png')

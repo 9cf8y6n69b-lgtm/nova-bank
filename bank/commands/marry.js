@@ -69,7 +69,7 @@ module.exports = {
       const row = new ActionRowBuilder().addComponents(acceptButton, declineButton);
 
       const embed = new EmbedBuilder()
-        .setColor('#A8957D')
+        .setColor('#8A7B6B')
         .setTitle('💖 عرض زواج')
         .setDescription(`${targetUser}, هل تقبل عرض الزواج من ${message.author.tag}؟`)
         .setFooter({ text: 'لديك 60 ثانية للرد.' })
@@ -115,7 +115,7 @@ ${targetUser.tag} وصل إلى المستوى ${partner.level} وحصل على 
           }
 
           const acceptEmbed = new EmbedBuilder()
-            .setColor('#A8957D')
+            .setColor('#8A7B6B')
             .setTitle('💖 زواج سعيد!')
             .setDescription(acceptDescription)
             .setTimestamp();
@@ -123,7 +123,7 @@ ${targetUser.tag} وصل إلى المستوى ${partner.level} وحصل على 
           await i.update({ embeds: [acceptEmbed], components: [] });
         } else if (i.customId.startsWith('marry_decline_')) {
           const declineEmbed = new EmbedBuilder()
-            .setColor('#A8957D')
+            .setColor('#8A7B6B')
             .setTitle('💔 عرض زواج مرفوض')
             .setDescription(`${targetUser.tag} رفض عرض الزواج من ${message.author.tag}.`)
             .setTimestamp();
@@ -135,7 +135,7 @@ ${targetUser.tag} وصل إلى المستوى ${partner.level} وحصل على 
       collector.on('end', async (collected, reason) => {
         if (reason === 'time' && collected.size === 0) {
           const timeoutEmbed = new EmbedBuilder()
-            .setColor('#A8957D')
+            .setColor('#8A7B6B')
             .setTitle('⏰ انتهى الوقت')
             .setDescription(`لم يرد ${targetUser.tag} على عرض الزواج من ${message.author.tag} في الوقت المحدد.`)
             .setTimestamp();

@@ -73,7 +73,7 @@ module.exports = {
       const row2 = new ActionRowBuilder().addComponents(collectButton);
       
       const embed = new EmbedBuilder()
-        .setColor('#A8957D')
+        .setColor('#8A7B6B')
         .setTitle('🏗️ أراضيك')
         .setDescription('اختر أرضاً لشرائها أو ترقيتها، أو اجمع أرباحك!')
         .setImage('attachment://lands.png')
@@ -123,7 +123,7 @@ module.exports = {
         }
         
         const embed = new EmbedBuilder()
-          .setColor('#A8957D')
+          .setColor('#8A7B6B')
           .setTitle('💰 جمع الأرباح')
           .setDescription(`تم جمع ${formatMoney(income)} من أراضيك!`)
           .addFields(
@@ -209,7 +209,7 @@ module.exports = {
         }
 
         const embed = new EmbedBuilder()
-          .setColor('#A8957D')
+          .setColor('#8A7B6B')
           .setTitle(isUpgrade ? '⬆️ ترقية أرض' : '🎉 شراء أرض')
           .setDescription(description)
           .addFields(

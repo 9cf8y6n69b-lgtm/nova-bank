@@ -117,7 +117,7 @@ module.exports = {
         const cfg     = getCarsConfig();
         const timeout = cfg.harraj?.negotiationTimeout || 60000;
         const embed   = new EmbedBuilder()
-          .setColor('#A8957D')
+          .setColor('#8A7B6B')
           .setTitle('💬 عرض تفاوض')
           .setDescription(`<@${message.author.id}> يريد شراء **${listing.carName}** منك بـ **${formatMoney(customPrice)}** (سعرك: ${formatMoney(listing.price)})\nلديك ${timeout / 1000} ثانية للرد.`)
           .setTimestamp();
