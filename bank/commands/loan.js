@@ -6,13 +6,15 @@
 
 const { EmbedBuilder } = require('discord.js');
 const { getUser, checkCooldown, setCooldown, formatMoney } = require('../utils/helpers');
-const config = require('../config/bank-config.json');
+const { readConfig } = require('../utils/helpers');
 module.exports = {
   name: 'قرض',
   aliases: ['loan', 'borrow'],
   category: 'bank',
   execute: async (message, args) => {
     try {
+      const config = readConfig();
+      if (!config?.economy?.loanMaxAmount) return message.reply('❌ تعذر تحميل إعدادات القرض.');
       if (args.length === 0) {
         return message.reply(`❌ الاستخدام: \`قرض <المبلغ>\`\nالحد الأقصى: ${formatMoney(config.economy.loanMaxAmount)}`);
       }
@@ -20,7 +22,7 @@ module.exports = {
       const cooldown = checkCooldown(user, 'loan');
       if (!cooldown.ready) {
         const embed = new EmbedBuilder()
-          .setColor('#FF0000')
+          .setColor('#A8957D')
           .setDescription(`⏰ يجب الانتظار ${cooldown.remainingFormatted} لأخذ قرض آخر.`);
         return message.reply({ embeds: [embed] });
       }
@@ -41,7 +43,7 @@ module.exports = {
       user.loan.takenAt = new Date();
       await setCooldown(user, 'loan');
       const embed = new EmbedBuilder()
-        .setColor('#FFA500')
+        .setColor('#A8957D')
         .setTitle('💰 قرض')
         .setDescription(`تم إضافة ${formatMoney(amount)} إلى رصيدك!`)
         .addFields(

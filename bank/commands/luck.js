@@ -1,3 +1,4 @@
+const { dmXp } = require('../utils/xp');
 // © 2026 Q3yb - Wick studio.
 const path = require('path');
 const { EmbedBuilder, AttachmentBuilder } = require('discord.js');
@@ -61,7 +62,7 @@ module.exports = {
       await setCooldown(user, 'luck');
       await user.save();
 
-      const text = `✨ كسبت ${xp} نقطة خبرة` + (leveledUp ? `\n🎉 وصلت للمستوى ${user.level} ووظيفتك الجديدة **${user.job}**` : '');
+      const text = ''; dmXp(message, xp, user);
       try {
         const buf = await createRewardCard({
           user, discordUser: message.author, guildOrId: message.guild,
@@ -71,7 +72,7 @@ module.exports = {
         return message.reply({ content: text, files: [new AttachmentBuilder(buf, { name: 'luck.png' })] });
       } catch (e) {
         console.error('luck card failed:', e.message);
-        const embed = new EmbedBuilder().setColor('#FFD166').setTitle('🍀 حظ').setDescription(`${subtitle}\n**${amountText}**\n${text}`);
+        const embed = new EmbedBuilder().setColor('#A8957D').setTitle('🍀 حظ').setDescription(`${subtitle}\n**${amountText}**\n${text}`);
         return message.reply({ embeds: [embed] });
       }
     } catch (error) {

@@ -20,7 +20,7 @@ module.exports = {
       if (unpaid.length === 0) return message.reply('✅ ليس لديك مخالفات غير مدفوعة!');
       const list = unpaid.map(t => `\`${t.ticketId}\` — ${formatMoney(t.amount)}`).join('\n');
       const embed = new EmbedBuilder()
-        .setColor('#FF9800')
+        .setColor('#A8957D')
         .setTitle('🚓 مخالفاتك غير المدفوعة')
         .setDescription(list)
         .setFooter({ text: 'استخدم: مخالفة <رقم_المخالفة> لدفعها' })
@@ -42,7 +42,7 @@ module.exports = {
     await user.save();
 
     const embed = new EmbedBuilder()
-      .setColor('#4CD964')
+      .setColor('#A8957D')
       .setTitle('✅ تم دفع المخالفة')
       .addFields(
         { name: 'رقم المخالفة', value: ticketId, inline: true },

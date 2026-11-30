@@ -66,7 +66,7 @@ async function startAuction(client, guildId, channelId) {
   const guildActor = makeGuildActor(guild);
 
   const imgBuffer  = await createAuctionImage(cars, {}, guildActor, guildId);
-  const attachment = new AttachmentBuilder(imgBuffer, { name: 'auction.jpg' });
+  const attachment = new AttachmentBuilder(imgBuffer, { name: 'auction.png' });
 
   const row = new ActionRowBuilder();
   for (const car of cars) {
@@ -132,7 +132,7 @@ async function endAuction(client, guildId, channelId) {
   }
 
   if (channel) {
-    await channel.send({ embeds: [new EmbedBuilder().setColor('#FFD700').setTitle('🏁 انتهى المزاد!').setDescription(results.join('\n')).setTimestamp()] });
+    await channel.send({ embeds: [new EmbedBuilder().setColor('#A8957D').setTitle('🏁 انتهى المزاد!').setDescription(results.join('\n')).setTimestamp()] });
   }
 
   const openTime = getCarsConfig().auction?.auctionOpenTime || 240000;
@@ -152,7 +152,7 @@ module.exports = {
       const mins       = Math.floor(rem / 60000), secs = Math.floor((rem % 60000) / 1000);
       const guildActor = makeGuildActor(message.guild);
       const imgBuffer  = await createAuctionImage(auction.cars, auction.bids, guildActor, message.guild.id);
-      const attachment = new AttachmentBuilder(imgBuffer, { name: 'auction.jpg' });
+      const attachment = new AttachmentBuilder(imgBuffer, { name: 'auction.png' });
       const row        = new ActionRowBuilder();
       for (const car of auction.cars) {
         row.addComponents(
@@ -225,7 +225,7 @@ module.exports = {
         const msg = await interaction.channel.messages.fetch(auction.messageId).catch(() => null);
         if (msg) {
           const imgBuffer  = await createAuctionImage(auction.cars, auction.bids, guildActor, interaction.guild.id);
-          const attachment = new AttachmentBuilder(imgBuffer, { name: 'auction.jpg' });
+          const attachment = new AttachmentBuilder(imgBuffer, { name: 'auction.png' });
           await msg.edit({ files: [attachment] }).catch(() => {});
         }
       } catch {}

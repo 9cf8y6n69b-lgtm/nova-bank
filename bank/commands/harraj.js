@@ -117,7 +117,7 @@ module.exports = {
         const cfg     = getCarsConfig();
         const timeout = cfg.harraj?.negotiationTimeout || 60000;
         const embed   = new EmbedBuilder()
-          .setColor('#FFA500')
+          .setColor('#A8957D')
           .setTitle('💬 عرض تفاوض')
           .setDescription(`<@${message.author.id}> يريد شراء **${listing.carName}** منك بـ **${formatMoney(customPrice)}** (سعرك: ${formatMoney(listing.price)})\nلديك ${timeout / 1000} ثانية للرد.`)
           .setTimestamp();
@@ -140,7 +140,7 @@ module.exports = {
     const allCars = cfg.cars || [];
     const totalPages = Math.max(1, Math.ceil(listings.length / PER_PAGE));
     const imgBuffer  = await createHarrajImage(listings, allCars, 0, totalPages, message.guild.id);
-    const attachment = new AttachmentBuilder(imgBuffer, { name: 'harraj.jpg' });
+    const attachment = new AttachmentBuilder(imgBuffer, { name: 'harraj.png' });
 
     const row = new ActionRowBuilder();
     if (totalPages > 1)
@@ -264,7 +264,7 @@ module.exports = {
 
       const userId     = interaction.customId.split('_')[3] || interaction.user.id;
       const imgBuffer  = await createHarrajImage(listings, allCars, page, totalPages, interaction.guild.id);
-      const attachment = new AttachmentBuilder(imgBuffer, { name: 'harraj.jpg' });
+      const attachment = new AttachmentBuilder(imgBuffer, { name: 'harraj.png' });
       const row = new ActionRowBuilder();
       if (page > 0)           row.addComponents(new ButtonBuilder().setCustomId(`harraj_page_${userId}_${page}_prev`).setLabel('◀ السابق').setStyle(ButtonStyle.Secondary));
       if (page < totalPages - 1) row.addComponents(new ButtonBuilder().setCustomId(`harraj_page_${userId}_${page}_next`).setLabel('التالي ▶').setStyle(ButtonStyle.Secondary));

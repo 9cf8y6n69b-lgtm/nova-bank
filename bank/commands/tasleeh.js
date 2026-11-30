@@ -38,7 +38,7 @@ module.exports = {
       }).join('\n');
 
       const embed = new EmbedBuilder()
-        .setColor('#FF9800')
+        .setColor('#A8957D')
         .setTitle('🔧 السيارات المتضررة')
         .setDescription(list)
         .setFooter({ text: 'استخدم: تصليح <id_السيارة> لإصلاحها' })
@@ -64,7 +64,7 @@ module.exports = {
     await user.save();
 
     const embed = new EmbedBuilder()
-      .setColor('#4CD964')
+      .setColor('#A8957D')
       .setTitle('🔧 تم الإصلاح!')
       .addFields(
         { name: 'السيارة', value: carData?.name || carId, inline: true },

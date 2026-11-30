@@ -16,7 +16,7 @@ function protectionLeft(user) {
 
 module.exports = {
   name: 'حماية',
-  aliases: ['protect', 'حمايه'],
+  aliases: ['protect', 'protection', 'حمايه'],
   description: 'حماية من السرقة: مليون للساعة، وأعلى حد 6 ساعات',
   category: 'bank',
   protectionLeft,

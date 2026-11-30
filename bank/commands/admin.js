@@ -85,7 +85,7 @@ function buildMainEmbed(adminSettings) {
     ? Object.entries(overrides).map(([k, v]) => `\`${k}\` → \`${v}\``).join('\n')
     : 'لا توجد ألوان مخصصة';
   return new EmbedBuilder()
-    .setColor('#0099ff')
+    .setColor('#A8957D')
     .setTitle('⚙️ إعدادات البنك الإدارية')
     .setDescription('هذه هي الإعدادات الحالية للنظام.')
     .addFields(

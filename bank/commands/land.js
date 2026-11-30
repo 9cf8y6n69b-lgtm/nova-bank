@@ -1,3 +1,4 @@
+const { dmXp } = require('../utils/xp');
 // © 2026 Q3yb - Wick studio.
 // Protecting innovation, enabling creation. All rights reserved.
 // Unauthorized access, reproduction, or distribution is strictly forbidden.
@@ -72,7 +73,7 @@ module.exports = {
       const row2 = new ActionRowBuilder().addComponents(collectButton);
       
       const embed = new EmbedBuilder()
-        .setColor('#00FF00')
+        .setColor('#A8957D')
         .setTitle('🏗️ أراضيك')
         .setDescription('اختر أرضاً لشرائها أو ترقيتها، أو اجمع أرباحك!')
         .setImage('attachment://lands.png')
@@ -122,7 +123,7 @@ module.exports = {
         }
         
         const embed = new EmbedBuilder()
-          .setColor('#00FF00')
+          .setColor('#A8957D')
           .setTitle('💰 جمع الأرباح')
           .setDescription(`تم جمع ${formatMoney(income)} من أراضيك!`)
           .addFields(
@@ -202,13 +203,13 @@ module.exports = {
         await user.save();
         
         let description = `${isUpgrade ? 'تمت ترقية' : 'تم شراء'} ${landConfig.emoji} **${landConfig.name}** ${isUpgrade ? `إلى المستوى ${level}` : ''} بنجاح!`;
-        description += `\nكسبت ${xpAward} نقطة خبرة.`;
+        dmXp(message, xpAward, user);
         if (leveledUp) {
             description += `\n🎉 لقد وصلت إلى المستوى ${user.level} وحصلت على وظيفة **${user.job}** جديدة!`;
         }
 
         const embed = new EmbedBuilder()
-          .setColor('#00FF00')
+          .setColor('#A8957D')
           .setTitle(isUpgrade ? '⬆️ ترقية أرض' : '🎉 شراء أرض')
           .setDescription(description)
           .addFields(

@@ -27,7 +27,7 @@ module.exports = {
         return `**${NAMES[k] || k}** — الانتظار: ${formatTime(cds[k])} — ${status}`;
       });
       const embed = new EmbedBuilder()
-        .setColor('#0099ff')
+        .setColor('#A8957D')
         .setTitle('⏱️ أوقات الأوامر')
         .setDescription(lines.join('\n'))
         .setFooter({ text: message.author.username, iconURL: message.author.displayAvatarURL() })

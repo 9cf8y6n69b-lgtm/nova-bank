@@ -1,3 +1,4 @@
+const { dmXp } = require('../utils/xp');
 // © 2026 Q3yb - Wick studio.
 const { EmbedBuilder, AttachmentBuilder } = require('discord.js');
 const { getUser, checkCooldown, setCooldown, formatMoney, checkLevelUpAndJob, readConfig, randomInt } = require('../utils/helpers');
@@ -31,7 +32,7 @@ module.exports = {
       await setCooldown(user, 'tip');
       await user.save();
 
-      const text = `✨ كسبت ${xp} نقطة خبرة` + (leveledUp ? `\n🎉 وصلت للمستوى ${user.level} ووظيفتك الجديدة **${user.job}**` : '');
+      const text = ''; dmXp(message, xp, user);
       try {
         const buf = await createRewardCard({
           user, discordUser: message.author, guildOrId: message.guild,
@@ -42,7 +43,7 @@ module.exports = {
         return message.reply({ content: text, files: [new AttachmentBuilder(buf, { name: 'tip.png' })] });
       } catch (e) {
         console.error('tip card failed:', e.message);
-        const embed = new EmbedBuilder().setColor('#00FF00').setTitle('💵 بخشيش')
+        const embed = new EmbedBuilder().setColor('#A8957D').setTitle('💵 بخشيش')
           .setDescription(`حصلت على بخشيش بقيمة ${formatMoney(tip)}!\n${text}`)
           .addFields({ name: 'رصيدك الجديد', value: formatMoney(user.balance) });
         return message.reply({ embeds: [embed] });

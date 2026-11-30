@@ -1,3 +1,4 @@
+const { dmXp } = require('../utils/xp');
 // © 2026 Q3yb - Wick studio.
 const { EmbedBuilder, AttachmentBuilder } = require('discord.js');
 const { getUser, checkCooldown, setCooldown, formatMoney, checkLevelUpAndJob, readConfig } = require('../utils/helpers');
@@ -26,7 +27,7 @@ module.exports = {
       await setCooldown(user, 'salary');
       await user.save();
 
-      const text = `✨ كسبت ${xp} نقطة خبرة` + (leveledUp ? `\n🎉 وصلت للمستوى ${user.level} ووظيفتك الجديدة **${user.job}**` : '');
+      const text = ''; dmXp(message, xp, user);
       try {
         const buf = await createRewardCard({
           user, discordUser: message.author, guildOrId: message.guild,
@@ -37,7 +38,7 @@ module.exports = {
         return message.reply({ content: text, files: [new AttachmentBuilder(buf, { name: 'salary.png' })] });
       } catch (e) {
         console.error('salary card failed:', e.message);
-        const embed = new EmbedBuilder().setColor('#00FF00').setTitle('💰 راتب')
+        const embed = new EmbedBuilder().setColor('#A8957D').setTitle('💰 راتب')
           .setDescription(`تم إيداع الراتب ، الوظيفة (${user.job})\n${formatMoney(salary)}\n${text}`)
           .addFields({ name: 'رصيدك الجديد', value: formatMoney(user.balance) });
         return message.reply({ embeds: [embed] });

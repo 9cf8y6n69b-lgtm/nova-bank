@@ -1,3 +1,4 @@
+const { dmXp } = require('../utils/xp');
 // © 2026 Q3yb - Wick studio.
 // Protecting innovation, enabling creation. All rights reserved.
 // Unauthorized access, reproduction, or distribution is strictly forbidden.
@@ -68,7 +69,7 @@ module.exports = {
       const row = new ActionRowBuilder().addComponents(acceptButton, declineButton);
 
       const embed = new EmbedBuilder()
-        .setColor('#FF69B4')
+        .setColor('#A8957D')
         .setTitle('💖 عرض زواج')
         .setDescription(`${targetUser}, هل تقبل عرض الزواج من ${message.author.tag}؟`)
         .setFooter({ text: 'لديك 60 ثانية للرد.' })
@@ -103,8 +104,7 @@ module.exports = {
           await partner.save();
 
           let acceptDescription = `🎉 ${message.author.tag} و ${targetUser.tag} متزوجان الآن!`;
-          acceptDescription += `
-كسب كل منكما ${xpAward} نقطة خبرة.`;
+          dmXp(message, xpAward, user); dmXp(message, xpAward, partner, targetUser);
           if (userLeveledUp) {
             acceptDescription += `
 ${message.author.tag} وصل إلى المستوى ${user.level} وحصل على وظيفة **${user.job}** جديدة!`;
@@ -115,7 +115,7 @@ ${targetUser.tag} وصل إلى المستوى ${partner.level} وحصل على 
           }
 
           const acceptEmbed = new EmbedBuilder()
-            .setColor('#00FF00')
+            .setColor('#A8957D')
             .setTitle('💖 زواج سعيد!')
             .setDescription(acceptDescription)
             .setTimestamp();
@@ -123,7 +123,7 @@ ${targetUser.tag} وصل إلى المستوى ${partner.level} وحصل على 
           await i.update({ embeds: [acceptEmbed], components: [] });
         } else if (i.customId.startsWith('marry_decline_')) {
           const declineEmbed = new EmbedBuilder()
-            .setColor('#FF0000')
+            .setColor('#A8957D')
             .setTitle('💔 عرض زواج مرفوض')
             .setDescription(`${targetUser.tag} رفض عرض الزواج من ${message.author.tag}.`)
             .setTimestamp();
@@ -135,7 +135,7 @@ ${targetUser.tag} وصل إلى المستوى ${partner.level} وحصل على 
       collector.on('end', async (collected, reason) => {
         if (reason === 'time' && collected.size === 0) {
           const timeoutEmbed = new EmbedBuilder()
-            .setColor('#FF5733')
+            .setColor('#A8957D')
             .setTitle('⏰ انتهى الوقت')
             .setDescription(`لم يرد ${targetUser.tag} على عرض الزواج من ${message.author.tag} في الوقت المحدد.`)
             .setTimestamp();

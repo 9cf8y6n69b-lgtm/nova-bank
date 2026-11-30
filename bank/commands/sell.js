@@ -1,3 +1,4 @@
+const { dmXp } = require('../utils/xp');
 // © 2026 Q3yb - Wick studio.
 // Protecting innovation, enabling creation. All rights reserved.
 // Unauthorized access, reproduction, or distribution is strictly forbidden.
@@ -49,12 +50,12 @@ module.exports = {
       const leveledUp = await checkLevelUpAndJob(user, config);
       await user.save();
       let description = `تم بيع ${amount} ${material.emoji} ${material.name} بنجاح!`;
-      description += `\nكسبت ${xpAward} نقطة خبرة.`;
+      dmXp(message, xpAward, user);
       if (leveledUp) {
         description += `\n🎉 لقد وصلت إلى المستوى ${user.level} وحصلت على وظيفة **${user.job}** جديدة!`;
       }
       const embed = new EmbedBuilder()
-        .setColor('#00FF00')
+        .setColor('#A8957D')
         .setTitle('✅ تم البيع')
         .setDescription(description)
         .addFields(

@@ -30,7 +30,7 @@ module.exports = {
     const totalPages = Math.max(1, Math.ceil(allCars.length / PER_PAGE));
 
     const imgBuffer  = await createGarageImage(allCars, userCars, 0, totalPages, message.author);
-    const attachment = new AttachmentBuilder(imgBuffer, { name: 'garage.jpg' });
+    const attachment = new AttachmentBuilder(imgBuffer, { name: 'garage.png' });
     const row        = new ActionRowBuilder();
     if (totalPages > 1) row.addComponents(new ButtonBuilder().setCustomId(`garage_next_${message.author.id}_0`).setLabel('التالي ▶').setStyle(ButtonStyle.Secondary));
     await message.reply({ files: [attachment], components: row.components.length ? [row] : [] });
@@ -57,7 +57,7 @@ module.exports = {
     const clampedPage = Math.max(0, Math.min(newPage, totalPages - 1));
 
     const imgBuffer  = await createGarageImage(allCars, userCars, clampedPage, totalPages, interaction.user);
-    const attachment = new AttachmentBuilder(imgBuffer, { name: 'garage.jpg' });
+    const attachment = new AttachmentBuilder(imgBuffer, { name: 'garage.png' });
     const row        = new ActionRowBuilder();
     if (clampedPage > 0)           row.addComponents(new ButtonBuilder().setCustomId(`garage_prev_${userId}_${clampedPage}`).setLabel('◀ السابق').setStyle(ButtonStyle.Secondary));
     if (clampedPage < totalPages-1) row.addComponents(new ButtonBuilder().setCustomId(`garage_next_${userId}_${clampedPage}`).setLabel('التالي ▶').setStyle(ButtonStyle.Secondary));

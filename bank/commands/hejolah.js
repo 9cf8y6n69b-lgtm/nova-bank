@@ -174,7 +174,7 @@ module.exports = {
       activeGames.set(userId, gameState);
 
       const imgBuffer  = await createHejolahImage(gameState, car);
-      const attachment = new AttachmentBuilder(imgBuffer, { name: 'hejolah.jpg' });
+      const attachment = new AttachmentBuilder(imgBuffer, { name: 'hejolah.png' });
       return interaction.editReply({
         content: `🏎️ **هجولة** — تحرك وتجنب العوائق! حياتك: ❤️❤️❤️`,
         files: [attachment],
@@ -245,7 +245,7 @@ module.exports = {
 
         return interaction.editReply({
           embeds: [new EmbedBuilder()
-            .setColor('#FF0000').setTitle('💥 انتهت اللعبة!')
+            .setColor('#A8957D').setTitle('💥 انتهت اللعبة!')
             .setDescription(`قطعت **${gameState.distance}م** قبل أن تتعطل!\n\n🚓 مخالفة بقيمة **${formatMoney(ticketAmt)}** | رقم: \`${ticketId}\`\nاستخدم \`مخالفة ${ticketId}\` لدفعها.${damageMsg}`)
             .setTimestamp()],
           files: [], components: []
@@ -254,7 +254,7 @@ module.exports = {
 
       activeGames.set(userId, gameState);
       const imgBuffer  = await createHejolahImage(gameState, car);
-      const attachment = new AttachmentBuilder(imgBuffer, { name: 'hejolah.jpg' });
+      const attachment = new AttachmentBuilder(imgBuffer, { name: 'hejolah.png' });
       const livesStr   = '❤️'.repeat(gameState.lives) + '🖤'.repeat(3 - gameState.lives);
       return interaction.editReply({
         content: `🏎️ **هجولة** — المسافة: **${gameState.distance}م** | الحياة: ${livesStr}`,
