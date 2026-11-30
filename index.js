@@ -67,11 +67,12 @@ try {
 const isOwner = (id) => !!OWNER_ID && id === OWNER_ID;
 const isAdminMember = (member) => !!member && (hasAdminPermission(member) || isOwner(member.id));
 
-// حالة البوت من الإعدادات
+// حالة البوت من الإعدادات (نوع «بث» يحتاج رابط توتش: متغير STREAM_URL)
+const STREAM_URL = process.env.STREAM_URL || 'https://www.twitch.tv/discord';
 function applyStatus() {
   const st = settingsUtil?.getSettings().status;
   try {
-    if (st?.text) client.user.setPresence({ status: st.state || 'online', activities: [{ name: st.text, type: st.type ?? 0 }] });
+    if (st?.text) client.user.setPresence({ status: st.state || 'online', activities: [st.type === 1 ? { name: st.text, type: 1, url: STREAM_URL } : { name: st.text, type: st.type ?? 0 }] });
     else client.user.setPresence({ status: 'online', activities: [{ name: 'Norv Store', type: 0 }] });
   } catch (e) { console.error('status:', e.message); }
 }
