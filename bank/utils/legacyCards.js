@@ -51,7 +51,7 @@ function containImage(ctx, img, x, y, w, h) {
 }
 function rarityInfo(cfg, car) {
   return {
-    color: cfg.rarityColors?.[car?.rarity] || '#E8EEFF',
+    color: cfg.rarityColors?.[car?.rarity] || '#F3E9DA',
     label: cfg.rarityLabels?.[car?.rarity] || car?.rarity || '',
   };
 }

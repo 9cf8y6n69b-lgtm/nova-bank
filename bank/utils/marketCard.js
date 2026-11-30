@@ -27,7 +27,7 @@ function triangle(ctx, cx, cy, size, up, color) {
   else { ctx.moveTo(cx, cy + size); ctx.lineTo(cx + size, cy - size * 0.8); ctx.lineTo(cx - size, cy - size * 0.8); }
   ctx.closePath(); ctx.fillStyle = color; ctx.fill();
 }
-function pill(ctx, x, y, w, h, fill = 'rgba(38,50,105,0.42)') { rr(ctx, x, y, w, h, h / 2); ctx.fillStyle = fill; ctx.fill(); }
+function pill(ctx, x, y, w, h, fill = 'rgba(30,24,18,0.42)') { rr(ctx, x, y, w, h, h / 2); ctx.fillStyle = fill; ctx.fill(); }
 function updatedAt() {
   try {
     return new Date(global.marketLastUpdate || Date.now()).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: process.env.TZ_DISPLAY || 'Asia/Riyadh' }).replace(' ', '');

@@ -30,7 +30,7 @@ async function afterCommand(commandName, userId, guildId, before) {
   }
   if (u.job !== before.job) {
     const salary = config?.economy?.jobs?.[u.job]?.salary;
-    return `Xp ${u.experience}+`;
+    return `xp ${u.experience} • مستوى ${u.level}`;
   }
   return null;
 }
@@ -39,7 +39,7 @@ function dmXp(ctx, xp, user, discordUser) {
   try {
     const target = discordUser || ctx?.author || ctx?.user;
     if (!target || !xp) return;
-    Promise.resolve(target.send(`Xp ${xp}+`)).catch(() => {});
+    Promise.resolve(target.send(`xp +${xp} • مستوى ${user?.level ?? 1}`)).catch(() => {});
   } catch (e) { /* ignore */ }
 }
 module.exports = { snapshot, afterCommand, dmXp };

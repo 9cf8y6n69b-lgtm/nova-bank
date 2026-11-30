@@ -6,7 +6,7 @@ require('./canvas'); // تسجيل الخطوط
 
 const W = 640, H = 360, POINTS = 44, FRAMES = 26;
 // ألوان قريبة من هوية Norv Store ومن ألوان الباليت الثابتة للـ GIF (حتى ما تتشوه)
-const C = { bg: '#666699', panel: '#6666CC', grid: '#9999CC', text: '#ffffff', muted: '#CCCCFF',
+const C = { bg: '#666633', panel: '#999966', grid: '#CCCC99', text: '#ffffff', muted: '#CCCC99',
   up: '#66FFCC', down: '#FF6699', upFill: '#339999', downFill: '#993366', gold: '#FFFFCC' };
 const FONT = (w, s) => `${w} ${s}px AppFont, Arial, sans-serif`;
 
@@ -74,7 +74,7 @@ async function createTradeGif({ discordUser, ticker, up, pct, amount, change }) 
 
     // نتيجة الصفقة
     if (final) {
-      x.fillStyle = 'rgba(51,51,102,0.82)'; x.fillRect(20, 70, 600, 250);
+      x.fillStyle = 'rgba(46,38,32,0.82)'; x.fillRect(20, 70, 600, 250);
       x.textAlign = 'center'; x.fillStyle = color; x.font = FONT('bold', 54);
       x.fillText(up ? 'صفقة رابحة' : 'صفقة خاسرة', 320, 175);
       x.font = FONT('bold', 42); x.fillText(`${change >= 0 ? '+' : '-'}${formatMoney(Math.abs(change))}`, 320, 235);

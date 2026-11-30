@@ -16,7 +16,8 @@ async function getActiveColors() {
   return { ...CONFIG.colors, ...o };
 }
 function getActiveBranding() {
-  return { name: readBankConfig()?.adminSettings?.brandName || 'Norv Store', iconURL: null };
+  const bn = readBankConfig()?.adminSettings?.brandName;
+  return { name: (bn && !/vanr/i.test(bn)) ? bn : 'Norv Store', iconURL: null };
 }
 
 // بطاقات الأرض/المزاد/الكراج/الحراج/الهجولة (تتحمل وقت الحاجة عشان ما يصير تعارض بين الملفات)
