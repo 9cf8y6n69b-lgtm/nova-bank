@@ -1,5 +1,7 @@
-// © لوحة تحكم NOVA (موقع) — تشتغل على نفس رابط Render، محمية بكلمة سر DASHBOARD_PASSWORD
+// © لوحة تحكم Norv Store (موقع) — تشتغل على نفس رابط Render، محمية بكلمة سر DASHBOARD_PASSWORD
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
 const crypto = require('crypto');
 const BankUser = require('../models/BankUser');
 const helpers = require('../utils/helpers');
@@ -10,7 +12,7 @@ const dashboard = require('./dashboard');
 
 const { formatMoney, formatTime } = helpers;
 const PASSWORD = () => process.env.DASHBOARD_PASSWORD || '';
-const TOKEN = () => crypto.createHmac('sha256', PASSWORD() || 'x').update('nova-dash-v1').digest('hex');
+const TOKEN = () => crypto.createHmac('sha256', PASSWORD() || 'x').update('norv-dash-v1').digest('hex');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NAMES = { salary: 'راتب', tip: 'بخشيش', luck: 'حظ', gamble: 'قمار', dice: 'نرد', fruits: 'فواكه', trade: 'تداول', rob: 'نهب', roulette: 'روليت', loan: 'قرض', invest: 'استثمار' };
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -19,7 +21,7 @@ const fails = new Map();
 let client = null, applyStatusFn = () => {};
 
 function parseCookies(req) { const o = {}; (req.headers.cookie || '').split(';').forEach((c) => { const i = c.indexOf('='); if (i > 0) o[c.slice(0, i).trim()] = decodeURIComponent(c.slice(i + 1).trim()); }); return o; }
-const isAuthed = (req) => PASSWORD() && parseCookies(req).nova_s === TOKEN();
+const isAuthed = (req) => PASSWORD() && parseCookies(req).norv_s === TOKEN();
 function readBody(req, limit = 30 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     const chunks = []; let n = 0;
@@ -33,22 +35,22 @@ const redirect = (res, to, headers = {}) => { res.writeHead(303, { Location: to,
 
 // ---------------- صفحات ----------------
 const CSS = `
-:root{--bg:#0f1220;--card:#181c33;--line:#2a3058;--text:#fff;--mut:#9aa3d0;--pri:#5865F2;--ok:#4CD964;--bad:#ff5c5c}
+:root{--bg:#3A322B;--card:#4A4037;--line:#6A5D50;--text:#fff;--mut:#E8DECF;--pri:#7A6A58;--ok:#6BF0B0;--bad:#FF7B93}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.5}
-header{position:sticky;top:0;background:#12162b;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:5;overflow-x:auto;white-space:nowrap}
+header{position:sticky;top:0;background:#2E2822;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:5;overflow-x:auto;white-space:nowrap}
 header b{margin-inline-end:8px}header a{color:var(--mut);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px}header a:hover{background:var(--line);color:#fff}
 main{max-width:980px;margin:0 auto;padding:14px}section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
 h2{margin:0 0 12px;font-size:18px}h3{margin:14px 0 8px;font-size:15px;color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#10142a;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:20px}.stat span{color:var(--mut);font-size:13px}
-label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}input,select,button,textarea{font:inherit;color:#fff;background:#10142a;border:1px solid var(--line);border-radius:10px;padding:9px 11px;max-width:100%}
-input[type=color]{padding:2px;height:42px;width:70px}input[type=checkbox]{width:auto}button{background:var(--pri);border:0;cursor:pointer;font-weight:600}button.red{background:#c0392b}button.gray{background:#2a3058}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.stat{background:#2E2822;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:20px}.stat span{color:var(--mut);font-size:13px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 4px}input,select,button,textarea{font:inherit;color:#fff;background:#2E2822;border:1px solid var(--line);border-radius:10px;padding:9px 11px;max-width:100%}
+input[type=color]{padding:2px;height:42px;width:70px}input[type=checkbox]{width:auto}button{background:var(--pri);border:0;cursor:pointer;font-weight:600}button.red{background:#B8475F}button.gray{background:#6E6254}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>div{flex:1;min-width:130px}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px;border-bottom:1px solid var(--line);text-align:right}td input{width:100%;min-width:70px}
-.msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;background:#1c3a2a;border:1px solid #2e7d4a}.msg.err{background:#3a1c1c;border-color:#7d2e2e}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:14px;background:#2F6B63;border:1px solid #6BF0B0}.msg.err{background:#7A3550;border-color:#FF7B93}
 .prev{width:100%;max-width:560px;border-radius:14px;border:1px solid var(--line);display:block;margin-top:10px}.small{color:var(--mut);font-size:12px}.chk{display:flex;gap:6px;align-items:center;margin:4px 0;color:#fff}
 @media(max-width:600px){main{padding:8px}section{padding:12px}}`;
 
-const page = (title, body) => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>${CSS}</style></head><body>${body}</body></html>`;
-const loginPage = (err) => page('دخول — NOVA', `<main style="max-width:380px;margin-top:12vh"><section><h2>🎛️ لوحة تحكم NOVA</h2>${err ? `<div class="msg err">${esc(err)}</div>` : ''}<form method="post" action="/login"><label>كلمة السر</label><input type="password" name="password" autofocus style="width:100%"><br><br><button style="width:100%">دخول</button></form></section></main>`);
+const page = (title, body) => `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/logo.png"><title>${esc(title)}</title><style>${CSS}</style></head><body>${body}</body></html>`;
+const loginPage = (err) => page('دخول — Norv Store', `<main style="max-width:380px;margin-top:12vh"><section><h2>🎛️ لوحة تحكم Norv Store</h2>${err ? `<div class="msg err">${esc(err)}</div>` : ''}<form method="post" action="/login"><label>كلمة السر</label><input type="password" name="password" autofocus style="width:100%"><br><br><button style="width:100%">دخول</button></form></section></main>`);
 const noPassPage = () => page('إعداد', `<main style="max-width:520px;margin-top:10vh"><section><h2>⚠️ لازم تحدد كلمة سر</h2><p>في Render ← Environment أضف متغير: <b>DASHBOARD_PASSWORD</b> وقيمته كلمة سر قوية، ثم أعد التشغيل.</p></section></main>`);
 
 function opt(v, label, sel) { return `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(label)}</option>`; }
@@ -68,13 +70,13 @@ async function dashboardPage(guild, flash) {
   const exp = cfg.economy?.experience || {}, cds = cfg.cooldowns || {};
   const keys = [...new Set([...Object.keys(NAMES), ...Object.keys(cds), ...Object.keys(exp)])];
   const mats = cfg.material_definitions || {};
-  const colors = { bgTop: '#1b1f3b', bgBottom: '#0d1020', ...(s.colorOverrides || {}) };
+  const colors = { bgTop: '#6A5D50', bgBottom: '#3F362E', ...(s.colorOverrides || {}) };
   const st = s.status || {};
   const guilds = [...client.guilds.cache.values()];
   const G = `<input type="hidden" name="g" value="${esc(gid)}">`;
 
-  return page('لوحة تحكم NOVA', `
-<header><b>🎛️ NOVA</b><a href="#home">الرئيسية</a><a href="#accounts">الحسابات</a><a href="#economy">الاقتصاد</a><a href="#market">السوق</a><a href="#look">المظهر</a><a href="#bot">البوت</a><a href="#backup">النسخ</a>
+  return page('لوحة تحكم Norv Store', `
+<header><b><img src="/logo.png" alt="" style="height:26px;width:26px;border-radius:7px;vertical-align:middle;margin-inline-end:6px">Norv Store</b><a href="#home">الرئيسية</a><a href="#accounts">الحسابات</a><a href="#economy">الاقتصاد</a><a href="#market">السوق</a><a href="#look">المظهر</a><a href="#bot">البوت</a><a href="#backup">النسخ</a>
 <form method="post" action="/logout" style="margin-inline-start:auto"><button class="gray">خروج</button></form></header>
 <main>
 ${flash ? `<div class="msg${flash.err ? ' err' : ''}">${esc(flash.text)}</div>` : ''}
@@ -114,7 +116,7 @@ ${Object.keys(mats).map((m) => { const p = helpers.getMaterialPrices?.(m) || mat
 <form method="post" action="/act/colors">${G}<div class="row"><div><label>اللون الأعلى</label><input type="color" name="top" id="ctop" value="${esc(colors.bgTop)}"></div><div><label>اللون الأسفل</label><input type="color" name="bottom" id="cbot" value="${esc(colors.bgBottom)}"></div>
 <div><label>نوع الخلفية</label><select name="mode" id="cmode">${opt('colors', 'ألوان', s.cardBackground !== 'image')}${opt('image', 'صورة مرفوعة', s.cardBackground === 'image')}</select></div>
 <div><label>معاينة على بطاقة</label><select id="ccard">${opt('profile', 'البروفايل')}${opt('salary', 'الراتب')}${opt('gamble', 'القمار')}${opt('dice', 'النرد')}${opt('transfer', 'التحويل')}</select></div></div>
-<label>اسم البنك على البطاقات</label><input name="brand" value="${esc(s.brandName || 'NOVA STORE')}"><br><br>
+<label>اسم البنك على البطاقات</label><input name="brand" value="${esc(s.brandName || 'Norv Store')}"><br><br>
 <button>💾 حفظ المظهر</button> <button class="gray" name="reset" value="1">↩️ الافتراضي</button></form>
 <h3>رفع صورة خلفية</h3><input type="file" id="bgfile" accept="image/*"> <button type="button" id="bgup">⬆️ رفع وتفعيل</button> <span id="bgst" class="small"></span>
 <img id="prev" class="prev" alt="معاينة" src="/preview.png?g=${esc(gid)}&card=profile&top=${encodeURIComponent(colors.bgTop)}&bottom=${encodeURIComponent(colors.bgBottom)}&mode=${s.cardBackground === 'image' ? 'image' : 'colors'}">
@@ -123,7 +125,7 @@ ${Object.keys(mats).map((m) => { const p = helpers.getMaterialPrices?.(m) || mat
 <section id="bot"><h2>🤖 البوت</h2>
 <form method="post" action="/act/prefix">${G}<div class="row"><div><label>البريفكس (فاضي = بدون)</label><input name="p" value="${esc(s.prefix || '')}" maxlength="5"></div><div><button>حفظ</button></div></div></form>
 <form method="post" action="/act/rooms">${G}<h3>رومات أوامر البنك (بدون اختيار = كل الرومات)</h3>
-<div style="max-height:220px;overflow:auto;background:#10142a;border-radius:10px;padding:8px">${channels.map((c) => `<label class="chk"><input type="checkbox" name="room" value="${c.id}" ${rooms.includes(c.id) ? 'checked' : ''}> #${esc(c.name)}</label>`).join('')}</div><br><button>حفظ الرومات</button></form>
+<div style="max-height:220px;overflow:auto;background:#2E2822;border-radius:10px;padding:8px">${channels.map((c) => `<label class="chk"><input type="checkbox" name="room" value="${c.id}" ${rooms.includes(c.id) ? 'checked' : ''}> #${esc(c.name)}</label>`).join('')}</div><br><button>حفظ الرومات</button></form>
 <form method="post" action="/act/status">${G}<h3>حالة البوت</h3><div class="row"><div><label>النص</label><input name="text" value="${esc(st.text || '')}"></div>
 <div><label>النوع</label><select name="type">${opt('لعب', 'يلعب', (st.type ?? 0) === 0)}${opt('مشاهدة', 'يشاهد', st.type === 3)}${opt('استماع', 'يستمع', st.type === 2)}${opt('منافسة', 'ينافس', st.type === 5)}</select></div>
 <div><label>الظهور</label><select name="state">${opt('متصل', 'متصل', !st.state || st.state === 'online')}${opt('غائب', 'غائب', st.state === 'idle')}${opt('مشغول', 'مشغول', st.state === 'dnd')}${opt('مخفي', 'مخفي', st.state === 'invisible')}</select></div></div><br><button>حفظ الحالة</button></form></section>
@@ -212,12 +214,12 @@ const ACTIONS = {
     if (f.get('reset')) return dashboard.ops.background({ reset: true });
     const top = f.get('top'), bottom = f.get('bottom'), mode = f.get('mode');
     if (!HEX.test(top) || !HEX.test(bottom)) throw new Error('لون غير صحيح');
-    updateSettings({ colorOverrides: { bgTop: top, bgBottom: bottom }, cardBackground: mode === 'image' ? 'image' : 'colors', brandName: (f.get('brand') || 'NOVA STORE').trim().slice(0, 30) });
+    updateSettings({ colorOverrides: { bgTop: top, bgBottom: bottom }, cardBackground: mode === 'image' ? 'image' : 'colors', brandName: (f.get('brand') || 'Norv Store').trim().slice(0, 30) });
     after('تغيير المظهر'); return '✅ تم حفظ المظهر';
   },
   async prefix(f) { return dashboard.ops.prefix((f.get('p') || '').trim()); },
   async rooms(f) { const ids = f.getAll('room').filter((x) => /^\d{15,20}$/.test(x)); return dashboard.ops.rooms(ids.length ? 'set' : 'clear', ids, []); },
-  async status(f) { return dashboard.ops.status((f.get('text') || '').trim() || 'Wick Studio', f.get('type') || 'لعب', f.get('state') || 'متصل'); },
+  async status(f) { return dashboard.ops.status((f.get('text') || '').trim() || 'Norv Store', f.get('type') || 'لعب', f.get('state') || 'متصل'); },
   async backup() { return dashboard.ops.backupNow(); },
   async backupdelay(f) { const n = Math.max(0, num(f.get('sec')) ?? 300); updateSettings({ backupDelaySec: n }); after('تعديل فاصل النسخ'); return n ? `✅ نسخة تلقائية بعد ${n} ثانية من أول تغيير` : '✅ تم إيقاف النسخ التلقائية لتغييرات الألعاب'; },
 };
@@ -228,7 +230,7 @@ async function renderPreview(guild, q) {
   const { createRewardCard } = require('../utils/rewardCard');
   const av = client.user?.displayAvatarURL?.({ extension: 'png', size: 128 }) || '';
   const me = { id: '1', username: 'اسم العضو', displayAvatarURL: () => av };
-  const bot = { id: '2', username: client.user?.username || 'NOVA', displayAvatarURL: () => av };
+  const bot = { id: '2', username: client.user?.username || 'Norv Store', displayAvatarURL: () => av };
   const doc = { balance: 1250000, job: Object.keys(readConfig().economy?.jobs || { عاطل: 1 })[2] || 'موظف', level: 7, experience: 160, visaNumber: '4111222233334444', stats: { highestEarned: 480000, highestLost: 120000 } };
   const colors = {}; if (HEX.test(q.get('top'))) colors.bgTop = q.get('top'); if (HEX.test(q.get('bottom'))) colors.bgBottom = q.get('bottom');
   const mode = q.get('mode') === 'image' ? 'image' : 'colors';
@@ -249,6 +251,10 @@ async function handle(req, res) {
   const url = new URL(req.url, 'http://x');
   const p = url.pathname;
   if (p === '/health') return send(res, 200, 'ok', 'text/plain');
+  if (p === '/logo.png') {
+    try { return send(res, 200, fs.readFileSync(path.join(__dirname, '..', '..', 'img', 'bank', 'logo-128.png')), 'image/png', { 'Cache-Control': 'public, max-age=86400' }); }
+    catch { return send(res, 404, 'not found', 'text/plain'); }
+  }
   if (!PASSWORD()) return send(res, 200, noPassPage());
 
   if (p === '/login' && req.method === 'POST') {
@@ -257,11 +263,11 @@ async function handle(req, res) {
     if (f.n >= 5) return send(res, 429, loginPage('محاولات كثيرة، انتظر دقيقة'));
     const pw = new URLSearchParams((await readBody(req, 4096)).toString()).get('password') || '';
     const a = crypto.createHash('sha256').update(pw).digest(), b = crypto.createHash('sha256').update(PASSWORD()).digest();
-    if (crypto.timingSafeEqual(a, b)) { fails.delete(ip); return redirect(res, '/', { 'Set-Cookie': `nova_s=${TOKEN()}; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}` }); }
+    if (crypto.timingSafeEqual(a, b)) { fails.delete(ip); return redirect(res, '/', { 'Set-Cookie': `norv_s=${TOKEN()}; HttpOnly; SameSite=Strict; Path=/; Max-Age=2592000${req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}` }); }
     f.n++; fails.set(ip, f); return send(res, 401, loginPage('كلمة السر غلط'));
   }
   if (!isAuthed(req)) return send(res, 200, loginPage());
-  if (p === '/logout') return redirect(res, '/', { 'Set-Cookie': 'nova_s=; Max-Age=0; Path=/' });
+  if (p === '/logout') return redirect(res, '/', { 'Set-Cookie': 'norv_s=; Max-Age=0; Path=/' });
 
   if (p === '/preview.png') {
     const guild = pickGuild(url.searchParams.get('g'));
@@ -286,7 +292,7 @@ async function handle(req, res) {
   }
   if (p === '/') {
     const guild = pickGuild(url.searchParams.get('g'));
-    if (!guild) return send(res, 200, page('NOVA', '<main><section>البوت مو داخل أي سيرفر بعد.</section></main>'));
+    if (!guild) return send(res, 200, page('Norv Store', '<main><section>البوت مو داخل أي سيرفر بعد.</section></main>'));
     return send(res, 200, await dashboardPage(guild));
   }
   return send(res, 404, 'Not found', 'text/plain');

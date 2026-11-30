@@ -1,4 +1,4 @@
-// © لوحة تحكم NOVA — أوامر سلاش + أزرار + نوافذ (داخل ديسكورد)
+// © لوحة تحكم Norv Store — أوامر سلاش + أزرار + نوافذ (داخل ديسكورد)
 const {
   EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ModalBuilder, TextInputBuilder, TextInputStyle,
   ChannelSelectMenuBuilder, ChannelType,
@@ -46,8 +46,8 @@ const DEFS = [
       ]),
       sub('خلفية', 'خلفية صور البنك (صورة أو ألوان)', [
         { type: 11, name: 'صورة', description: 'صورة الخلفية', required: false },
-        { type: 3, name: 'لون_اعلى', description: 'مثل #1b1f3b', required: false },
-        { type: 3, name: 'لون_اسفل', description: 'مثل #0d1020', required: false },
+        { type: 3, name: 'لون_اعلى', description: 'مثل #6A5D50', required: false },
+        { type: 3, name: 'لون_اسفل', description: 'مثل #3F362E', required: false },
         { type: 5, name: 'افتراضي', description: 'رجوع للخلفية الافتراضية', required: false },
       ]),
       sub('وقت', 'وقت انتظار أمر', [{ type: 3, name: 'الامر', description: 'مثل راتب / قمار', required: true }, { type: 3, name: 'المدة', description: 'مثل 30د أو 12س أو 45ث', required: true }]),
@@ -83,14 +83,14 @@ async function dashboardPayload(guild) {
   const rooms = Array.isArray(s.bankChannels) ? s.bankChannels.filter((x) => String(x).trim()) : [];
   const st = s.status || {};
   const cds = Object.entries(readConfig().cooldowns || {}).map(([k, v]) => `${NAMES[k] || k}: ${formatTime(v)}`).join(' • ') || '—';
-  const embed = new EmbedBuilder().setColor('#5865F2').setTitle('🎛️ لوحة تحكم NOVA STORE')
+  const embed = new EmbedBuilder().setColor('#A8957D').setTitle('🎛️ لوحة تحكم Norv Store')
     .addFields(
       { name: '👥 الحسابات', value: `${users.length} حساب • ❄️ ${frozen} مجمّد\n💰 مجموع الفلوس: ${formatMoney(total)}`, inline: true },
       { name: '🔤 البريفكس', value: s.prefix ? `\`${s.prefix}\`` : 'بدون', inline: true },
       { name: '📍 رومات الأوامر', value: rooms.length ? rooms.map((r) => `<#${r}>`).join(' ') : 'كل الرومات', inline: false },
       { name: '🤖 حالة البوت', value: st.text ? `${Object.keys(ACTIVITY).find((k) => ACTIVITY[k] === (st.type ?? 0)) || 'لعب'}: ${st.text} (${Object.keys(STATE).find((k) => STATE[k] === (st.state || 'online'))})` : 'افتراضية', inline: false },
       { name: '🖼️ خلفية الصور', value: s.cardBackground === 'image' ? 'صورة مرفوعة' : `ألوان ${s.colorOverrides?.bgTop ? `(${s.colorOverrides.bgTop} → ${s.colorOverrides.bgBottom || '?'})` : 'افتراضية'}`, inline: true },
-      { name: '💾 النسخ الاحتياطي', value: `إلى \`${backup.targetId()}\`\nكل تغيير بيانات بعد ${Number.isFinite(s.backupDelaySec) ? (s.backupDelaySec || 'إيقاف') : 300} ثانية`, inline: true },
+      { name: '💾 النسخ الاحتياطي', value: `إلى \`${(backup.targetId() || 'غير محدد')}\`\nكل تغيير بيانات بعد ${Number.isFinite(s.backupDelaySec) ? (s.backupDelaySec || 'إيقاف') : 300} ثانية`, inline: true },
       { name: '⏱️ أوقات الأوامر', value: cds.slice(0, 1000) },
     ).setTimestamp();
   const b = (id, label, style = ButtonStyle.Secondary) => new ButtonBuilder().setCustomId(id).setLabel(label).setStyle(style);
@@ -158,8 +158,8 @@ const ops = {
     if (top || bottom) {
       const cur = getSettings().colorOverrides || {};
       const ov = { ...cur };
-      if (top) { if (!HEX.test(top)) throw new Error('اللون الأعلى غير صحيح (مثل #1b1f3b)'); ov.bgTop = '#' + top.replace('#', ''); }
-      if (bottom) { if (!HEX.test(bottom)) throw new Error('اللون الأسفل غير صحيح (مثل #0d1020)'); ov.bgBottom = '#' + bottom.replace('#', ''); }
+      if (top) { if (!HEX.test(top)) throw new Error('اللون الأعلى غير صحيح (مثل #6A5D50)'); ov.bgTop = '#' + top.replace('#', ''); }
+      if (bottom) { if (!HEX.test(bottom)) throw new Error('اللون الأسفل غير صحيح (مثل #3F362E)'); ov.bgBottom = '#' + bottom.replace('#', ''); }
       patch.colorOverrides = ov; if (!imageUrl) patch.cardBackground = 'colors';
     }
     if (!Object.keys(patch).length) throw new Error('حدد صورة أو لون');
@@ -245,7 +245,7 @@ async function handleComponent(i) {
       if (id === 'dash_resetu') return i.showModal(modal('dash_m_resetu', 'تصفير حساب', input('user', 'العضو (منشن أو ID)')));
       if (id === 'dash_prefix') return i.showModal(modal('dash_m_prefix', 'البريفكس', input('p', 'الرمز (اتركه فاضي = بدون بريفكس)', { required: false, max: 5, ph: '! أو .' })));
       if (id === 'dash_status') return i.showModal(modal('dash_m_status', 'حالة البوت', input('text', 'النص'), input('type', 'النوع: لعب / مشاهدة / استماع / منافسة', { required: false }), input('state', 'الظهور: متصل / غائب / مشغول / مخفي', { required: false })));
-      if (id === 'dash_bg') return i.showModal(modal('dash_m_bg', 'ألوان الخلفية', input('top', 'اللون الأعلى (مثل #1b1f3b)', { required: false }), input('bottom', 'اللون الأسفل (مثل #0d1020)', { required: false }), input('mode', 'الوضع: افتراضي / صورة', { required: false, ph: 'افتراضي = رجوع للأصل، صورة = تفعيل الصورة المرفوعة' })));
+      if (id === 'dash_bg') return i.showModal(modal('dash_m_bg', 'ألوان الخلفية', input('top', 'اللون الأعلى (مثل #6A5D50)', { required: false }), input('bottom', 'اللون الأسفل (مثل #3F362E)', { required: false }), input('mode', 'الوضع: افتراضي / صورة', { required: false, ph: 'افتراضي = رجوع للأصل، صورة = تفعيل الصورة المرفوعة' })));
       if (id === 'dash_timing') return i.showModal(modal('dash_m_timing', 'وقت وخبرة أمر', input('cmd', 'الأمر (راتب / قمار / ...)'), input('time', 'الوقت (30د / 12س / 45ث)', { required: false }), input('xmin', 'خبرة أقل', { required: false }), input('xmax', 'خبرة أعلى', { required: false })));
       if (id === 'dash_resetmoney' || id === 'dash_resetall') {
         const yes = id === 'dash_resetmoney' ? 'dash_yes_money' : 'dash_yes_all';
