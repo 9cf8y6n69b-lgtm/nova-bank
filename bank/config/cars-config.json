@@ -4,7 +4,7 @@
     "auctionOpenTime": 240000,
     "carsPerAuction": 3
   },
-    "cars": [
+  "cars": [
     {
       "id": "Volkswagen_Golf_GTI",
       "name": "Volkswagen Golf GTI 1983",
@@ -565,7 +565,13 @@
     "legendary": "أسطوري"
   },
   "hejolah": {
-    "obstacles": ["🚧", "🪨", "🐓", "🛢️", "📦"],
+    "obstacles": [
+      "🚧",
+      "🪨",
+      "🐓",
+      "🛢️",
+      "📦"
+    ],
     "ticketMinAmount": 5000,
     "ticketMaxAmount": 100000,
     "damageProbability": 0.4,
