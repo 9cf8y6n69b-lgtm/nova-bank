@@ -71,6 +71,7 @@ function updateMaterialPrices() {
     sellPrice = Math.round(buyPrice * 0.8);
     currentMarketPrices[material] = { buyPrice, sellPrice };
   }
+  global.marketLastUpdate = Date.now();
   saveMarketPrices();
   console.log('Market prices updated:', currentMarketPrices);
 }
@@ -247,11 +248,11 @@ function hasMaterials(user, required) {
 }
 function getMaterialName(material) {
   const config = readConfig(); 
-  return config?.material_definitions[material]?.name || material; 
+  return config?.material_definitions?.[material]?.name || material; 
 }
 function getMaterialEmoji(material) {
   const config = readConfig(); 
-  return config?.material_definitions[material]?.emoji || '📦'; 
+  return config?.material_definitions?.[material]?.emoji || '📦'; 
 }
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
@@ -308,6 +309,7 @@ async function checkLevelUpAndJob(user, config) {
   return leveledUp;
 }
 module.exports = {
+  loadMarketPrices,
   formatMoney,
   parseAmount,
   getUser,

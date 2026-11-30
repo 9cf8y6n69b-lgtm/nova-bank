@@ -70,13 +70,13 @@ async function createDiceCard({ discordUser, botUser, userRoll, botRoll, result,
 }
 
 // ---------------- روليت ----------------
-const SEG_COLORS = ['#c0392b', '#2c3e50', '#27ae60', '#8e44ad', '#d68910', '#16a085', '#2874a6', '#b03a2e', '#1e8449', '#7d3c98'];
+const SEG_COLORS = ['#566A9D', '#6A5D50', '#3F362E', '#A8957D', '#7A6A58', '#7A8CCB', '#4F619F', '#8A9BD6', '#6578B8', '#7487C7'];
 async function createRouletteCard({ discordUser, mults, bet, rotation, resultIndex, change, guild }) {
   const card = await newCard(900, 610, guild);
   const { ctx, COLORS } = card;
   const cx = 300, cy = 330, R = 195, n = mults.length, seg = (Math.PI * 2) / n;
 
-  ctx.beginPath(); ctx.arc(cx, cy, R + 12, 0, Math.PI * 2); ctx.fillStyle = '#d4af37'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, R + 12, 0, Math.PI * 2); ctx.fillStyle = '#E8EEFF'; ctx.fill();
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(rotation);
   for (let i = 0; i < n; i++) {
     const a0 = -Math.PI / 2 + i * seg;
@@ -87,7 +87,7 @@ async function createRouletteCard({ discordUser, mults, bet, rotation, resultInd
     ctx.fillText(mults[i] === 0 ? 'خسارة' : formatMoney(Math.round(bet * mults[i])), R - 12, 6); ctx.restore();
   }
   ctx.restore();
-  ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fillStyle = '#d4af37'; ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, cy, 26, 0, Math.PI * 2); ctx.fillStyle = '#E8EEFF'; ctx.fill();
   ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fillStyle = '#222'; ctx.fill();
   // المؤشر
   ctx.beginPath(); ctx.moveTo(cx - 20, cy - R - 28); ctx.lineTo(cx + 20, cy - R - 28); ctx.lineTo(cx, cy - R + 6); ctx.closePath();

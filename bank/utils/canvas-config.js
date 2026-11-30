@@ -5,9 +5,10 @@ module.exports = {
     materials: {},
   },
   colors: {
-    bgTop: '#1b1f3b', bgBottom: '#0d1020', border: '#3a3f7a',
-    line: 'rgba(255,255,255,0.14)', text: '#ffffff', textMuted: 'rgba(255,255,255,0.68)',
-    green: '#4CD964', red: '#FF5C5C', cardBorder: '#5865F2', iconBg: '#2a2f5a',
-    logoBg: '#F0B429', logoAccent: '#111111',
+    // ألوان Norv Store: بني دافئ (من هوية Norv Store)
+    bgTop: '#6A5D50', bgBottom: '#3F362E', border: '#D8C9B4',
+    line: 'rgba(255,255,255,0.28)', text: '#ffffff', textMuted: 'rgba(255,255,255,0.82)',
+    green: '#6BF0B0', red: '#FF7B93', cardBorder: '#BFAE97', iconBg: '#7A6A58',
+    logoBg: '#A8957D', logoAccent: '#ffffff',
   },
 };

@@ -5,12 +5,12 @@ const { formatMoney, randomInt } = require('./helpers');
 require('./canvas'); // تسجيل الخطوط
 
 const W = 640, H = 360, POINTS = 44, FRAMES = 26;
-// ألوان مناسبة لباليت GIF
-const C = { bg: '#141414', panel: '#1f1f1f', grid: '#333333', text: '#ffffff', muted: '#999999',
-  up: '#33ff66', down: '#ff3333', upFill: '#003300', downFill: '#330000', gold: '#ffcc33' };
+// ألوان قريبة من هوية Norv Store ومن ألوان الباليت الثابتة للـ GIF (حتى ما تتشوه)
+const C = { bg: '#666699', panel: '#6666CC', grid: '#9999CC', text: '#ffffff', muted: '#CCCCFF',
+  up: '#66FFCC', down: '#FF6699', upFill: '#339999', downFill: '#993366', gold: '#FFFFCC' };
 const FONT = (w, s) => `${w} ${s}px AppFont, Arial, sans-serif`;
 
-const TICKERS = ['NOVA', 'ORBT', 'ZETA', 'LUNA', 'APEX', 'QNTM', 'VEGA', 'HELX', 'AURA', 'TITN'];
+const TICKERS = ['NORV', 'ORBT', 'ZETA', 'LUNA', 'APEX', 'QNTM', 'VEGA', 'HELX', 'AURA', 'TITN'];
 
 function makePath(up, pct) {
   const end = 100 * (1 + (up ? 1 : -1) * pct / 100);
@@ -62,7 +62,7 @@ async function createTradeGif({ discordUser, ticker, up, pct, amount, change }) 
     // الهيدر
     const cur = pts[vis - 1], curPct = cur - 100;
     x.textAlign = 'left'; x.fillStyle = C.text; x.font = FONT('bold', 30); x.fillText(ticker, 30, 48);
-    x.fillStyle = C.muted; x.font = FONT('', 16); x.fillText('NOVA EXCHANGE', 30, 64);
+    x.fillStyle = C.muted; x.font = FONT('', 16); x.fillText('NORV EXCHANGE', 30, 64);
     x.textAlign = 'right'; x.fillStyle = curPct >= 0 ? C.up : C.down; x.font = FONT('bold', 30);
     x.fillText(`${curPct >= 0 ? '▲' : '▼'} ${Math.abs(curPct).toFixed(1)}%`, 610, 48);
     x.fillStyle = C.muted; x.font = FONT('', 16); x.fillText(`$${cur.toFixed(2)}`, 610, 64);
@@ -74,7 +74,7 @@ async function createTradeGif({ discordUser, ticker, up, pct, amount, change }) 
 
     // نتيجة الصفقة
     if (final) {
-      x.fillStyle = 'rgba(0,0,0,0.6)'; x.fillRect(20, 70, 600, 250);
+      x.fillStyle = 'rgba(51,51,102,0.82)'; x.fillRect(20, 70, 600, 250);
       x.textAlign = 'center'; x.fillStyle = color; x.font = FONT('bold', 54);
       x.fillText(up ? 'صفقة رابحة' : 'صفقة خاسرة', 320, 175);
       x.font = FONT('bold', 42); x.fillText(`${change >= 0 ? '+' : '-'}${formatMoney(Math.abs(change))}`, 320, 235);

@@ -24,7 +24,7 @@ function getServerBranding(guild, CONFIG) {
     };
   }
   return {
-    name: (CONFIG?.text?.serverName || 'Anime Orbit') + ' ' + (CONFIG?.text?.bank || 'Bank'),
+    name: (CONFIG?.text?.serverName || 'Norv') + ' ' + (CONFIG?.text?.bank || 'Store'),
     iconURL: null,
     enabled: false
   };

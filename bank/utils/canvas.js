@@ -16,6 +16,16 @@ async function getActiveColors() {
   return { ...CONFIG.colors, ...o };
 }
 function getActiveBranding() {
-  return { name: readBankConfig()?.adminSettings?.brandName || 'NOVA STORE', iconURL: null };
+  return { name: readBankConfig()?.adminSettings?.brandName || 'Norv Store', iconURL: null };
 }
-module.exports = { getActiveColors, getActiveBranding };
+
+// بطاقات الأرض/المزاد/الكراج/الحراج/الهجولة (تتحمل وقت الحاجة عشان ما يصير تعارض بين الملفات)
+const lazy = (name) => (...args) => require('./legacyCards')[name](...args);
+module.exports = {
+  getActiveColors, getActiveBranding,
+  createLandImage: lazy('createLandImage'),
+  createGarageImage: lazy('createGarageImage'),
+  createAuctionImage: lazy('createAuctionImage'),
+  createHarrajImage: lazy('createHarrajImage'),
+  createHejolahImage: lazy('createHejolahImage'),
+};
